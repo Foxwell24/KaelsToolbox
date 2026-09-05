@@ -1,0 +1,54 @@
+﻿<MudPaper Elevation="1">
+
+    <MudTable Elevation="0" Items="billList" Hover="true" FixedHeader="false" Breakpoint="Breakpoint.None" Dense="true">
+
+        <ColGroup>
+            <col />
+            <col style="padding:0;" />
+            <col />
+            <col />
+            <col />
+        </ColGroup>
+
+        <HeaderContent>
+            <MudTh Style="padding:0.25rem;">Item</MudTh>
+            <MudTh Style="padding:0.25rem;">Memo</MudTh>
+            <MudTh Style="padding:0.25rem;">Rate</MudTh>
+            <MudTh Style="padding:0.25rem;">Units</MudTh>
+            <MudTh Style="padding:0.25rem;">Total</MudTh>
+        </HeaderContent>
+
+        <RowTemplate>
+            <MudTd Style="padding:0.25rem;" DataLabel="Item">#@(context.BillNumber): @context.Item.Name</MudTd>
+            <MudTd Style="padding:0;" DataLabel="Memo"><MudIconButton Style="padding:0.5rem;" Icon="@Icons.Material.Filled.TextSnippet" Size="Size.Small" OnClick="@(() => ClickMemoPopoverToggle(context))" /></MudTd>
+            <MudTd Style="padding:0.25rem;" DataLabel="Rate">@context.Item.Rate.ToString("0.00")</MudTd>
+            <MudTd Style="padding:0.25rem;" DataLabel="Units">@context.Units.ToString("0.00")</MudTd>
+            <MudTd Style="padding:0.25rem; overflow:auto; max-width:5rem;" DataLabel="Total">@context.SubTotal.ToString("C")</MudTd>
+        </RowTemplate>
+
+    </MudTable>
+
+    <MudPopover Open="@_popover_open" Fixed="true" Class="px-4 pt-4">
+        <div class="d-flex flex-column">
+            <MudText>#@(_popover?.BillNumber): @_popover?.Memo</MudText>
+            <MudButton OnClick="@(() => ClickMemoPopoverToggle(null))" Class="ml-auto mr-n3 mb-1" Color="Color.Error">Close</MudButton>
+        </div>
+    </MudPopover>
+
+</MudPaper>
+
+@code {
+
+    [Parameter]
+    public List<Item.Bill> billList { get; set; } = [];
+
+    private bool _popover_open = false;
+    private Item.Bill? _popover;
+
+
+    private void ClickMemoPopoverToggle(Item.Bill? bill)
+    {
+        _popover = bill;
+        _popover_open = !_popover_open;
+    }
+}

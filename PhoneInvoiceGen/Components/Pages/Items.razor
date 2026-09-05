@@ -1,0 +1,40 @@
+﻿@page "/items"
+
+<MudStack StretchItems="StretchItems.End" Class="Main_Stack">
+    <MudPaper Style="padding:0.5rem;">
+        <MudForm @ref="_form" @bind-IsValid="_success" Spacing="1">
+            <MudTextField T="string" Required="true" Label="Name" @bind-Value="_Name" />
+            <MudNumericField T="decimal?" Required="true" Label="Rate" @bind-Value="_Rate" />
+
+            <MudButton Disabled="@(!_success)" Color="Color.Primary" Variant="Variant.Filled" OnClick="ClickCreateClient">Create</MudButton>
+        </MudForm>
+    </MudPaper>
+
+    <MudTable T="Item" Items="Item.List" Hover="true" FixedHeader="true" Breakpoint="Breakpoint.None" Dense="true">
+        <HeaderContent>
+            <MudTh>Name</MudTh>
+            <MudTh>Rate</MudTh>
+        </HeaderContent>
+
+        <RowTemplate>
+            <MudTd>@context.Name</MudTd>
+            <MudTd>@context.Rate</MudTd>
+        </RowTemplate>
+    </MudTable>
+</MudStack>
+
+@code {
+    MudForm _form;
+    bool _success;
+
+    string _Name = string.Empty;
+    decimal? _Rate = null;
+
+    async void ClickCreateClient()
+    {
+        if (_Rate is not decimal _rate) return;
+
+        Item.Add(_Name, _rate);
+        await _form.ResetAsync();
+    }
+}

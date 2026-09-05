@@ -1,0 +1,76 @@
+﻿@page "/"
+@using PhoneInvoiceGen.Components.Pages.Fragments
+
+
+<MudStack Class="Main_Stack">
+
+    <MudPaper Style="padding:0.5rem;">
+        <MudStack Row="true">
+            <MudSelect Style="flex:1" @bind-Value="Client"
+                       Variant="Variant.Text"
+                       AnchorOrigin="Origin.TopLeft"
+                       Label="Client"
+                       Placeholder="Select Client">
+                @foreach (var client in clientList)
+                {
+                    <MudSelectItem Value="client">@client.Name | @client.Company</MudSelectItem>
+                }
+            </MudSelect>
+
+            <MudTextField Label="Invoice Number" @bind-Value="InvoiceNumber" />
+        </MudStack>
+        
+        <MudTextField @bind-Value="stringPurpose" Placeholder="For :" />
+    </MudPaper>
+
+    <MudPaper Style="padding:0.5rem;">
+
+        <MudForm @ref="_form" @bind-IsValid="_success" >
+            <MudStack Row="true">
+                <MudSelect @bind-Value="Item"
+                           Variant="Variant.Text"
+                           Label="Item"
+                           Placeholder="Select Item"
+                           Required="true">
+                    @foreach (var item in itemList)
+                    {
+                        <MudSelectItem Style="flex:1;" Value="item">@item.Name | @item.Rate.ToString("C") per unit</MudSelectItem>
+                    }
+                </MudSelect>
+
+                <MudNumericField @bind-Value="decimalUnit" Label="Units" Required="true" />
+            </MudStack>
+
+            <MudTextField @bind-Value="stringMemo" InputMode="InputMode.text" Placeholder="Item Memo" />
+
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@(!_success)" OnClick="ClickSaveItem">Add Bill</MudButton>
+
+        </MudForm>
+    </MudPaper>
+
+    <ItemBillList billList="billList" />
+
+    <MudPaper Style="display:flex; flex-direction:column; gap:0.5rem">
+        <MudSimpleTable Elevation="0">
+            <thead>
+                <tr>
+                    <th>Subtotal</th>
+                    <th>GST</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@(GetInvoiceSubTotal().ToString("C"))</td>
+                    <td>@((GetInvoiceSubTotal() / 1.1M).ToString("C"))</td>
+                    <td>@((GetInvoiceSubTotal() * 1.1M).ToString("C"))</td>
+                </tr>
+            </tbody>
+        </MudSimpleTable>
+        <MudButtonGroup OverrideStyles="false" FullWidth="true">
+            <MudButton Variant="Variant.Filled" Disabled="(billList.Count == 0 || Client is null || InvoiceNumber.Length == 0)" Color="Color.Secondary" OnClick="() => ClickCreateInvoice(false)">Create Invoice</MudButton>
+            <MudButton Variant="Variant.Filled" Disabled="(billList.Count == 0 || Client is null || InvoiceNumber.Length == 0)" Color="Color.Primary" OnClick="() => ClickCreateInvoice(true)">Create & Print</MudButton>
+        </MudButtonGroup>
+    </MudPaper>
+
+</MudStack>

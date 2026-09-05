@@ -1,0 +1,15 @@
+*:hover {
+    /*outline:1px solid red;*/
+}
+.toolbar-style{
+    /*display:none;*/
+}
+
+.Main_Stack {
+    height: 100dvh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    padding-bottom: 120px; /*Setting for this?*/
+    padding-top: 45px; /*Setting for this?*/
+
+}

@@ -1,0 +1,62 @@
+﻿@page "/profile"
+
+<MudForm @ref="form" @bind-IsValid="success">
+    <MudStack StretchItems="StretchItems.None" Class="Main_Stack">
+
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Name" @bind-Value="profile.Name" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Company" @bind-Value="profile.Company" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Email" @bind-Value="profile.Email" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Mobile" @bind-Value="profile.Mobile" />
+
+        <MudDivider FlexItem="true" DividerType="DividerType.Middle" />
+
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="ABN" @bind-Value="profile.ABN" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="BSB" @bind-Value="profile.BSB" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Account Number" @bind-Value="profile.ACC" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Account Name" @bind-Value="profile.ACC_Name" />
+
+        <MudDivider FlexItem="true" DividerType="DividerType.Middle" />
+
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Street" @bind-Value="profile.Street" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="City" @bind-Value="profile.City" />
+        <MudTextField Disabled="_readonly" ReadOnly="_readonly" Required="true" Label="Postcode" @bind-Value="profile.Postcode" />
+
+        <MudDivider FlexItem="true" DividerType="DividerType.Middle" />
+
+        <MudSwitch Disabled="_readonly" ReadOnly="_readonly" Label="GST" @bind-Value="profile.HasGST" />
+
+        <MudDivider FlexItem="true" DividerType="DividerType.Middle" />
+
+        <MudButtonGroup FullWidth="true" OverrideStyles="false">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveClicked" Disabled="@((!success && !_readonly) || (_readonly))">Save</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="CancelClicked" Disabled="@(_readonly)">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Tertiary" OnClick="EditClicked" Disabled="@(!_readonly)">Edit</MudButton>
+        </MudButtonGroup>
+
+    </MudStack>
+</MudForm>
+
+@code{
+    Profile profile = Profile.Curent.Clone();
+    MudForm form;
+    bool success = false;
+    bool _readonly = true;
+
+    void SaveClicked()
+    {
+        _readonly = true;
+        Profile.SetCurent(profile);
+    }
+
+    void CancelClicked()
+    {
+        _readonly = true;
+        profile = Profile.Curent.Clone();
+        InvokeAsync(StateHasChanged);
+    }
+
+    void EditClicked()
+    {
+        _readonly = false;
+    }
+}
