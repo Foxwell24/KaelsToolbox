@@ -21,6 +21,14 @@
             <MudTd>@context.Rate</MudTd>
         </RowTemplate>
     </MudTable>
+
+    <MudButton OnClick="()=>{Open = true;}" FullWidth="true">Open!</MudButton>
+    <PopupListSelect T="Item"
+                     List="Item.List"
+                     Header="Items"
+                     @bind-Open="Open"
+                     CloseClickedEvent="CloseClicked"
+                     SaveClickedEvent="SaveClicked"/>
 </MudStack>
 
 @code {
@@ -36,5 +44,17 @@
 
         Item.Add(_Name, _rate);
         await _form.ResetAsync();
+    }
+
+    bool Open = false;
+
+    private void SaveClicked(Item item)
+    {
+        
+    }
+
+    private void CloseClicked()
+    {
+        
     }
 }
