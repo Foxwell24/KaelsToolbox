@@ -19,7 +19,6 @@ public partial class ListSelector_Button<T> where T : IListDisplayable
     [Parameter] public EventCallback<T> SelectedChanged { get; set; }
 
     [Parameter, EditorRequired] public Func<T, string> DisplayName { get; set; }
-    [Parameter, EditorRequired] public string Placeholder { get; set; }
 
     [Parameter] public Variant Variant { get; set; } = Variant.Filled;
     [Parameter] public bool FullWidth { get; set; } = true;
@@ -31,11 +30,8 @@ public partial class ListSelector_Button<T> where T : IListDisplayable
     private void PopupClick(T item)
     {
         Selected = item;
-        SelectedChanged.InvokeAsync(Selected);
-        Placeholder = DisplayName.Invoke(Selected);
+        SelectedChanged.InvokeAsync(item);
         Open = false;
-
-        InvokeAsync(StateHasChanged);
     }
 
     private void Click()

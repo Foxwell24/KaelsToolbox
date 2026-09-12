@@ -69,9 +69,16 @@ public partial class Home
 
 
 
-    private Func<Client, string> SelectedClient_Display => (x) => $"Client : {x.Name}";
-    private Func<Item, string> SelectedItem_Display => (x) => $"Item : {x.Name}";
-
+    public Func<Client, string> SelectedClient_Display => (x) =>
+    {
+        if (x is null) return "Select Client";
+        else return $"Client : {x.Name}";
+    };
+    public Func<Item, string> SelectedItem_Display => (x) =>
+    {
+        if (x is null) return "Select Item";
+        else return $"Item : {x.Name}";
+    };
     private bool GetItemAddDisabled => Item is null || decimalUnit is null;
 
     private void AddItem()

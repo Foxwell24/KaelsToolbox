@@ -10,7 +10,6 @@
         <ListSelector_Button T="Client"
                              List="Client.List"
                              Header="Select Client"
-                             Placeholder="Select Client"
                              @bind-Selected="Client"
                              DisplayName="SelectedClient_Display" />
 
@@ -21,9 +20,8 @@
         <ListSelector_Button T="Item"
                              List="Item.List"
                              Header="Select Item"
-                             Placeholder="Select Item"
                              @bind-Selected="Item"
-                             DisplayName="SelectedItem_Display" />
+                             DisplayName="@SelectedItem_Display" />
         <MudNumericField @bind-Value="decimalUnit" Label="Units" />
         <MudTextField @bind-Value="stringMemo" InputMode="InputMode.text" Placeholder="Memo" />
         <MudButton Color="Color.Secondary" Variant="Variant.Filled" Disabled="GetItemAddDisabled" OnClick="AddItem">Add Bill</MudButton>

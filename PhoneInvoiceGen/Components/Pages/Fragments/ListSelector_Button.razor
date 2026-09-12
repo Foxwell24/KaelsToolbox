@@ -1,5 +1,13 @@
 ﻿@typeparam T where T : IListDisplayable
 
 
-<MudButton Variant="Variant" FullWidth="FullWidth" Color="Color" OnClick="Click">@Placeholder</MudButton>
-<ListSelector_Popup T="T" Header="Header" List="List" @bind-Open="Open" Clicked="PopupClick" />
+<MudButton Variant="Variant"
+           FullWidth="FullWidth"
+           Color="Color"
+           OnClick="Click">@DisplayName.Invoke(Selected)</MudButton>
+
+<ListSelector_Popup T="T"
+                    Header="Header"
+                    List="List"
+                    @bind-Open="Open"
+                    Clicked="PopupClick" />

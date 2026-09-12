@@ -24,12 +24,15 @@
 
     <MudButton OnClick="()=>{Open = true;}" FullWidth="true">Open!</MudButton>
     <ListSelector_Popup T="Item"
-                     List="Item.List"
-                     Header="Items"
-                     @bind-Open="Open"
-                     Clicked="PopupClicked" />
+                        List="Item.List"
+                        Header="Items"
+                        @bind-Open="Open"
+                        Clicked="PopupClicked" />
     
-    <ListSelector_Button T="Item" Header="Items" List="Item.List" @bind-Selected="Selected" Placeholder="Select Item..."
+    <ListSelector_Button T="Item"
+                         Header="Items"
+                         List="Item.List"
+                         @bind-Selected="Selected"
                          DisplayName="GetDisplayName" />
 </MudStack>
 
