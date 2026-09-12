@@ -1,10 +1,11 @@
 ﻿using Newtonsoft.Json;
+using PhoneInvoiceGen.Backend.Components;
 using PhoneInvoiceGen.Backend.Saving;
 using SQLite;
 
 namespace PhoneInvoiceGen.Backend;
 
-public class Invoice : DBSavedItem
+public class Invoice : DBSavedItem, IListDisplayable
 {
     private static List<Invoice> list = [];
     public static List<Invoice> List => [.. list];
@@ -77,6 +78,17 @@ public class Invoice : DBSavedItem
                 Bills = good;
         }
     }
+
+    public IListDisplayable.Cell[] Column => [
+        new(){ DisplayText = "#", Sortable = true, InitialDirection = MudBlazor.SortDirection.Ascending },
+        new(){ DisplayText = "Client", Sortable = true },
+        new(){ DisplayText = "Date", Sortable = true },
+        new(){ DisplayText = "Total" }];
+    public IListDisplayable.Cell[] Row => [
+        new(){ DisplayText = Number },
+        new(){ DisplayText = Client.Name },
+        new(){ DisplayText = Date.ToString("dd/MM/yyyy") },
+        new(){ DisplayText = Total().ToString("C") }];
 
     public decimal SubTotal()
     {

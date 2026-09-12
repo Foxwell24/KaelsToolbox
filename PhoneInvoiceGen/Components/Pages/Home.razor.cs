@@ -66,4 +66,27 @@ public partial class Home
         PDFCreator.Create(invoice);
         LocalStorage.OpenPDF(invoice);
     }
+
+
+
+    private Func<Client, string> SelectedClient_Display => (x) => $"Client : {x.Name}";
+    private Func<Item, string> SelectedItem_Display => (x) => $"Item : {x.Name}";
+
+    private bool GetItemAddDisabled => Item is null || decimalUnit is null;
+
+    private void AddItem()
+    {
+        billList.Add(new()
+        {
+            BillNumber = billList.Count + 1,
+            Item = Item!,
+            Units = (decimal)decimalUnit!,
+            Memo = stringMemo
+        });
+    }
+
+    private void BillClicked(Item.Bill bill)
+    {
+
+    }
 }

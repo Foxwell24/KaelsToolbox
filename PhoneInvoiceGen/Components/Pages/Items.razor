@@ -23,12 +23,14 @@
     </MudTable>
 
     <MudButton OnClick="()=>{Open = true;}" FullWidth="true">Open!</MudButton>
-    <PopupListSelect T="Item"
+    <ListSelector_Popup T="Item"
                      List="Item.List"
                      Header="Items"
                      @bind-Open="Open"
-                     CloseClickedEvent="CloseClicked"
-                     SaveClickedEvent="SaveClicked"/>
+                     Clicked="PopupClicked" />
+    
+    <ListSelector_Button T="Item" Header="Items" List="Item.List" @bind-Selected="Selected" Placeholder="Select Item..."
+                         DisplayName="GetDisplayName" />
 </MudStack>
 
 @code {
@@ -37,6 +39,8 @@
 
     string _Name = string.Empty;
     decimal? _Rate = null;
+
+    Item Selected;
 
     async void ClickCreateClient()
     {
@@ -48,12 +52,9 @@
 
     bool Open = false;
 
-    private void SaveClicked(Item item)
-    {
-        
-    }
+    public Func<Item, string> GetDisplayName => (item) => $"Selected Item : {item.Name}";
 
-    private void CloseClicked()
+    private void PopupClicked(Item item)
     {
         
     }

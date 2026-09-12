@@ -1,0 +1,7 @@
+﻿
+@typeparam T where T : IListDisplayable
+
+<MudPopover Open="Open" Fixed="true">
+    <ListSelector T="T" Header="@Header" List="@List" Clicked="Click" />
+</MudPopover>
+

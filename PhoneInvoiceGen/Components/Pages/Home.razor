@@ -5,50 +5,34 @@
 <MudStack Class="Main_Stack">
 
     <MudPaper Style="padding:0.5rem;">
-        <MudStack Row="true">
-            <MudSelect Style="flex:1" @bind-Value="Client"
-                       Variant="Variant.Text"
-                       AnchorOrigin="Origin.TopLeft"
-                       Label="Client"
-                       Placeholder="Select Client">
-                @foreach (var client in clientList)
-                {
-                    <MudSelectItem Value="client">@client.Name | @client.Company</MudSelectItem>
-                }
-            </MudSelect>
+        <MudTextField Label="Invoice Number" @bind-Value="InvoiceNumber" />
 
-            <MudTextField Label="Invoice Number" @bind-Value="InvoiceNumber" />
-        </MudStack>
-        
+        <ListSelector_Button T="Client"
+                             List="Client.List"
+                             Header="Select Client"
+                             Placeholder="Select Client"
+                             @bind-Selected="Client"
+                             DisplayName="SelectedClient_Display" />
+
         <MudTextField @bind-Value="stringPurpose" Placeholder="For :" />
     </MudPaper>
 
     <MudPaper Style="padding:0.5rem;">
-
-        <MudForm @ref="_form" @bind-IsValid="_success" >
-            <MudStack Row="true">
-                <MudSelect @bind-Value="Item"
-                           Variant="Variant.Text"
-                           Label="Item"
-                           Placeholder="Select Item"
-                           Required="true">
-                    @foreach (var item in itemList)
-                    {
-                        <MudSelectItem Style="flex:1;" Value="item">@item.Name | @item.Rate.ToString("C") per unit</MudSelectItem>
-                    }
-                </MudSelect>
-
-                <MudNumericField @bind-Value="decimalUnit" Label="Units" Required="true" />
-            </MudStack>
-
-            <MudTextField @bind-Value="stringMemo" InputMode="InputMode.text" Placeholder="Item Memo" />
-
-            <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@(!_success)" OnClick="ClickSaveItem">Add Bill</MudButton>
-
-        </MudForm>
+        <ListSelector_Button T="Item"
+                             List="Item.List"
+                             Header="Select Item"
+                             Placeholder="Select Item"
+                             @bind-Selected="Item"
+                             DisplayName="SelectedItem_Display" />
+        <MudNumericField @bind-Value="decimalUnit" Label="Units" />
+        <MudTextField @bind-Value="stringMemo" InputMode="InputMode.text" Placeholder="Memo" />
+        <MudButton Color="Color.Secondary" Variant="Variant.Filled" Disabled="GetItemAddDisabled" OnClick="AddItem">Add Bill</MudButton>
     </MudPaper>
 
-    <ItemBillList billList="billList" />
+    <ListSelector T="Item.Bill"
+                  List="billList"
+                  Header="Bills"
+                  Clicked="BillClicked" />
 
     <MudPaper Style="display:flex; flex-direction:column; gap:0.5rem">
         <MudSimpleTable Elevation="0">
@@ -74,3 +58,7 @@
     </MudPaper>
 
 </MudStack>
+
+
+
+

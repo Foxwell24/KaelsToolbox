@@ -1,12 +1,9 @@
-﻿using PhoneInvoiceGen.Backend.Saving;
-using SQLite;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using PhoneInvoiceGen.Backend.Components;
+using PhoneInvoiceGen.Backend.Saving;
 
 namespace PhoneInvoiceGen.Backend;
 
-public class Client : DBSavedItem
+public class Client : DBSavedItem, IListDisplayable
 {
     private static List<Client> list = [];
     public static List<Client> List => [.. list];
@@ -25,4 +22,13 @@ public class Client : DBSavedItem
     public string Name { get; set; } = string.Empty;
     public string Company { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+
+    public IListDisplayable.Cell[] Column => [
+        new(){ DisplayText = "Name", Sortable = true, InitialDirection = MudBlazor.SortDirection.Ascending },
+        new(){ DisplayText = "Company", Sortable = true },
+        new(){ DisplayText = "Email", Sortable = true }];
+    public IListDisplayable.Cell[] Row => [
+        new(){ DisplayText = Name },
+        new(){ DisplayText = Company },
+        new(){ DisplayText = Email }];
 }

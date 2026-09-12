@@ -1,6 +1,5 @@
 ﻿using PhoneInvoiceGen.Backend.Components;
 using PhoneInvoiceGen.Backend.Saving;
-using SQLite;
 
 namespace PhoneInvoiceGen.Backend;
 
@@ -33,7 +32,7 @@ public class Item : DBSavedItem, IListDisplayable
         new(){ DisplayText = Name },
         new(){ DisplayText = Rate.ToString("C") }];
 
-    public class Bill
+    public class Bill : IListDisplayable
     {
         public required int BillNumber;
 
@@ -42,5 +41,16 @@ public class Item : DBSavedItem, IListDisplayable
         public string Memo = string.Empty;
 
         public decimal SubTotal => Item.Rate * Units;
+
+        public IListDisplayable.Cell[] Column => [
+            new(){ DisplayText = "Name", Sortable = true, InitialDirection = MudBlazor.SortDirection.Ascending },
+            new(){ DisplayText = "Rate" },
+            new(){ DisplayText = "Units" },
+            new(){ DisplayText = "SubTotal" }];
+        public IListDisplayable.Cell[] Row => [
+            new(){ DisplayText = Item.Name },
+            new(){ DisplayText = Item.Rate.ToString("C") },
+            new(){ DisplayText = Units.ToString("N") },
+            new(){ DisplayText = SubTotal.ToString("C") }];
     }
 }
