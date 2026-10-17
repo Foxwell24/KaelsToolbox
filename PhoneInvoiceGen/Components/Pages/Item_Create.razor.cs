@@ -52,7 +52,12 @@ public partial class Item_Create
         if (_Rate is not decimal _rate) return;
 
         if (saved is not Item item) Item.Add(_Name, _rate); // we are making a new item, and so can just add new and get out
-        else item.Update(); // we are updating
+        else
+        {
+            saved.Name = _Name;
+            saved.Rate = _rate;
+            item.Update(); // we are updating
+        }
 
         navigationManager.NavigateTo("/items");
 

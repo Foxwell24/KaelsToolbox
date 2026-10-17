@@ -51,24 +51,25 @@ internal class LocalStorage
         // Get Items
         database.CreateTable<Item>();
         List<Item> items = database.Query<Item>($"SELECT * FROM {nameof(Item)}");
-        if (items.Count != 0) Item.ReplaceList(items);
+        if (items.Count != 0) Item.ReplaceList([.. items.Where(obj=>obj.Deleted is null)]);
 
         // Get Clients
         database.CreateTable<Client>();
-        List<Client> clients = database.Query<Client>($"SELECT * FROM {nameof(Client)}\nORDER BY {nameof(Client.Modified)}");
-        if (clients.Count != 0) Client.Replace(clients);
+        List<Client> clients = database.Query<Client>($"SELECT * FROM {nameof(Client)}");
+        if (clients.Count != 0) Client.Replace([.. clients.Where(obj => obj.Deleted is null)]);
 
 
         // Get Invoices
         database.CreateTable<Invoice>();
         List<Invoice> invoices = database.Query<Invoice>($"SELECT * FROM {nameof(Invoice)}");
-        if (invoices.Count != 0) Invoice.Replace(invoices);
+        if (invoices.Count != 0) Invoice.Replace([.. invoices.Where(obj => obj.Deleted is null)]);
     }
 
     public static void Delete<T>(T item, List<T> list) where T : DBSavedItem
     {
         item.Deleted = DateTime.UtcNow;
         Update(item, list);
+        list.Remove(item);
     }
 
     public static bool Update<T>(T item, List<T> list) where T : DBSavedItem
@@ -86,7 +87,7 @@ internal class LocalStorage
             object oldValue = col.GetValue(list[found]);
             if (newValue == oldValue) continue;
 
-            item.Modify(col.PropertyName, oldValue.ToString(), newValue.ToString());
+            item.Modify(col.PropertyName, oldValue?.ToString() ?? "null", newValue?.ToString() ?? "null");
             modified = true;
         }
 
@@ -96,6 +97,8 @@ internal class LocalStorage
 
         if (item.Deleted is not null) list.RemoveAt(found); // if one of the changes was its now deleted, remove it from the list
         else list[found] = item; // else set to new updated version of the item
+
+        Instance.database.InsertOrReplace(item);
 
         return true;
     }

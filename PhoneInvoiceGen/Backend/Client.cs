@@ -12,8 +12,9 @@ public class Client : DBSavedItem, IListDisplayable
     {
         if (list.Find(x => x.Name == Name) is not null) return false;
 
-        list.Insert(0, new Client { Name = Name, Company = Company, Email = Email, CreatedBy = Profile.Curent.Name });
-        LocalStorage.Instance.database.Insert(list[0]);
+        Client item = new() { Name = Name, Company = Company, Email = Email, CreatedBy = Profile.Curent.Name };
+        list.Add(item);
+        LocalStorage.Instance.database.Insert(item);
         return true;
     }
 

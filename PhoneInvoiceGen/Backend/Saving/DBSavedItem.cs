@@ -20,6 +20,7 @@ public class DBSavedItem
 
     public void Modify(string propertyName, string oldValue, string newValue)
     {
+        if (propertyName.Equals(nameof(ModifiedLog))) return;
         ModifiedLog += $"{GetFormattedDateTime(DateTime.UtcNow)},{Profile.Curent.Name},{propertyName},{oldValue},{newValue}\n";
     }
 

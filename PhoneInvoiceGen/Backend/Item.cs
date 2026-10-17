@@ -12,8 +12,9 @@ public class Item : DBSavedItem, IListDisplayable
     {
         if (list.Find(x => x.Name == Name && x.Rate == Rate) is not null) return false;
 
-        list.Insert(0, new Item { Name = Name, Rate = Rate, CreatedBy = Profile.Curent.Name });
-        LocalStorage.Instance.database.Insert(list[0]);
+        Item item = new() { Name = Name, Rate = Rate, CreatedBy = Profile.Curent.Name };
+        list.Add(item);
+        LocalStorage.Instance.database.Insert(item);
         return true;
     }
 
