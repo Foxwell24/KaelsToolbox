@@ -12,12 +12,15 @@ public class Item : DBSavedItem, IListDisplayable
     {
         if (list.Find(x => x.Name == Name && x.Rate == Rate) is not null) return false;
 
-        list.Insert(0, new Item { Name = Name, Rate = Rate });
+        list.Insert(0, new Item { Name = Name, Rate = Rate, CreatedBy = Profile.Curent.Name });
         LocalStorage.Instance.database.Insert(list[0]);
         return true;
     }
 
-    public static void Replace(List<Item> items) => list = items;
+    public void Delete() => LocalStorage.Delete(this, list);
+    public void Update() => LocalStorage.Update(this, list);
+
+    public static void ReplaceList(List<Item> items) => list = items;
 
     public string Name { get; set; } = string.Empty;
     /// <summary>

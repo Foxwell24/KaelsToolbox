@@ -1,0 +1,19 @@
+﻿@page "/item/{Id:int}"
+@inject NavigationManager navigationManager
+
+<MudStack Class="Main_Stack">
+    <MudPaper Style="padding:0.5rem;">
+        <MudForm @ref="_form" @bind-IsValid="_success" Spacing="1">
+            <MudTextField T="string" Required="true" Label="Name" @bind-Value="_Name" />
+            <MudNumericField T="decimal?" Required="true" Label="Rate" @bind-Value="_Rate" />
+
+            <MudButtonGroup FullWidth="true" OverrideStyles="false">
+                <MudButton Disabled="@(!_success)" Color="Color.Tertiary" Variant="Variant.Filled" OnClick="ClickCreate">@ButtonText</MudButton>
+                @if (Id != -1)
+                {
+                    <MudButton Color="Color.Secondary" Variant="Variant.Filled" OnClick="ClickDelete">Delete</MudButton>
+                }
+            </MudButtonGroup>
+        </MudForm>
+    </MudPaper>
+</MudStack>

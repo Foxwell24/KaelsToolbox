@@ -51,7 +51,7 @@ internal class LocalStorage
         // Get Items
         database.CreateTable<Item>();
         List<Item> items = database.Query<Item>($"SELECT * FROM {nameof(Item)}");
-        if (items.Count != 0) Item.Replace(items);
+        if (items.Count != 0) Item.ReplaceList(items);
 
         // Get Clients
         database.CreateTable<Client>();
@@ -63,5 +63,40 @@ internal class LocalStorage
         database.CreateTable<Invoice>();
         List<Invoice> invoices = database.Query<Invoice>($"SELECT * FROM {nameof(Invoice)}");
         if (invoices.Count != 0) Invoice.Replace(invoices);
+    }
+
+    public static void Delete<T>(T item, List<T> list) where T : DBSavedItem
+    {
+        item.Deleted = DateTime.UtcNow;
+        Update(item, list);
+    }
+
+    public static bool Update<T>(T item, List<T> list) where T : DBSavedItem
+    {
+        // find item in the existing list, return if none fcund
+        var found = list.FindIndex(_item => _item.ID == item.ID);
+        if (found == -1) return false;
+
+        // get all columns for this Item and check if they changed, and log the changes
+        bool modified = false;
+        var mapping = Instance.database.GetMapping<T>();
+        foreach (var col in mapping.Columns)
+        {
+            object newValue = col.GetValue(item);
+            object oldValue = col.GetValue(list[found]);
+            if (newValue == oldValue) continue;
+
+            item.Modify(col.PropertyName, oldValue.ToString(), newValue.ToString());
+            modified = true;
+        }
+
+        // if no modifications, no need to do anything, leave
+        if (!modified) return false;
+
+
+        if (item.Deleted is not null) list.RemoveAt(found); // if one of the changes was its now deleted, remove it from the list
+        else list[found] = item; // else set to new updated version of the item
+
+        return true;
     }
 }

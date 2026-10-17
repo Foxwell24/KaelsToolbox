@@ -12,10 +12,13 @@ public class Client : DBSavedItem, IListDisplayable
     {
         if (list.Find(x => x.Name == Name) is not null) return false;
 
-        list.Insert(0, new Client { Name = Name, Company = Company, Email = Email });
+        list.Insert(0, new Client { Name = Name, Company = Company, Email = Email, CreatedBy = Profile.Curent.Name });
         LocalStorage.Instance.database.Insert(list[0]);
         return true;
     }
+
+    public void Delete() => LocalStorage.Delete(this, list);
+    public void Update() => LocalStorage.Update(this, list);
 
     public static void Replace(List<Client> clients) => list = clients;
 

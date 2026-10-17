@@ -1,0 +1,9 @@
+﻿@page "/clients"
+@inject NavigationManager NavManager
+
+<MudStack Class="Main_Stack">
+    <MudButton FullWidth="true" Variant="Variant.Filled" Color="Color.Tertiary" Href="/client/-1">Add New</MudButton>
+    <ListSelector T="Client" List="Client.List" Header="Clients" Clicked="ClientClicked" />
+</MudStack>
+
+

@@ -6,12 +6,9 @@
 }
 
 .Main_Stack {
-    height: 100dvh;
-    max-height: 100dvh;
     box-sizing: border-box;
     padding-bottom: 120px; /*Setting for this?*/
     padding-top: 45px; /*Setting for this?*/
-
 }
 
 .popup_selected, .popup_selected:hover{

@@ -1,68 +1,7 @@
 ﻿@page "/invoices"
-@using PhoneInvoiceGen.Backend.Saving
 @using PhoneInvoiceGen.Components.Pages.Fragments
 
 <MudStack StretchItems="StretchItems.End" Class="Main_Stack">
-    <MudTable T="Invoice" Items="Invoice.List" Hover="true" FixedHeader="true" Breakpoint="Breakpoint.None" Dense="true">
-        <HeaderContent>
-            <MudTh>#</MudTh>
-            <MudTh>Total</MudTh>
-            <MudTh>Client</MudTh>
-            <MudTh>Details</MudTh>
-        </HeaderContent>
-
-        <RowTemplate>
-            <MudTd>@context.Number</MudTd>
-            <MudTd>@context.Total()</MudTd>
-            <MudTd>@context.Client.Company</MudTd>
-            <MudTd><MudIconButton Style="padding:0.5rem;" Icon="@Icons.Material.Filled.TextSnippet" Size="Size.Small" OnClick="@(() => ClickPopoverToggle(context))" /></MudTd>
-        </RowTemplate>
-    </MudTable>
-
-    <MudPopover Open="@_popover_open" Fixed="true" Style="padding:1rem;">
-        <MudPaper Elevation="0">
-            <MudStack>
-                <MudPaper Elevation="0">
-                    <MudStack Row="true">
-                        <MudTextField Underline="false" ReadOnly="true" Label="Invoice Number" @bind-Value="_popover?.Number" />
-                        <MudTextField Underline="false" ReadOnly="true" Label="Profile Name" @bind-Value="_popover?.Profile.Name" />
-                        <MudTextField Underline="false" ReadOnly="true" Label="Client Name" @bind-Value="_popover?.Client.Name" />
-                        <MudTextField Underline="false" ReadOnly="true" Label="Client Company" @bind-Value="_popover?.Client.Company" />
-                    </MudStack>
-                </MudPaper>
-
-                <ItemBillList billList="_popover?.Bills" />
-
-                <MudButtonGroup OverrideStyles="false" FullWidth="true">
-                    <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="Email">Email</MudButton>
-                    <MudButton Variant="Variant.Filled" Color="Color.Tertiary" OnClick="Reprint">Reprint</MudButton>
-                    <MudButton Variant="Variant.Filled" Color="Color.Error" OnClick="@(() => ClickPopoverToggle(null))">Close</MudButton>
-                </MudButtonGroup>
-            </MudStack>
-        </MudPaper>
-    </MudPopover>
+    <ListSelector T="Invoice" List="Invoice.List" Header="Invoices" Clicked="InvoiceClicked"/>
 </MudStack>
 
-@code {
-    bool _popover_open;
-    Invoice? _popover;
-
-    private void ClickPopoverToggle(Invoice? context)
-    {
-        _popover = context;
-        _popover_open = !_popover_open;
-    }
-
-    private async void Reprint()
-    {
-        if (_popover is null) return;
-        PDFCreator.Create(_popover);
-        LocalStorage.OpenPDF(_popover);
-    }
-
-    private void Email()
-    {
-        if (_popover is null) return;
-        EmailCreator.SendEmail(_popover);
-    }
-}

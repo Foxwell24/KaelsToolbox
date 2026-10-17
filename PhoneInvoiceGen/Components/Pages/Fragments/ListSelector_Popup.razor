@@ -1,7 +1,8 @@
 ﻿
 @typeparam T where T : IListDisplayable
 
-<MudPopover Open="Open" Fixed="true">
+<MudPopover Open="Open" Fixed="true" RelativeWidth="DropdownWidth.Adaptive">
+    <MudButton Color="Color.Secondary" FullWidth="true" Variant="Variant.Filled" OnClick="CancelClicked">Cancel</MudButton>
     <ListSelector T="T" Header="@Header" List="@List" Clicked="Click" />
 </MudPopover>
 

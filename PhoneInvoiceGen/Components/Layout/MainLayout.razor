@@ -1,4 +1,5 @@
 ﻿@inherits LayoutComponentBase
+@inject NavigationManager nav
 
 @* Required *@
 <MudThemeProvider IsDarkMode="true"/>
@@ -11,33 +12,23 @@
 <MudSnackbarProvider />
 
 <MudLayout>
-    <MudAppBar Style="padding-top:3dvh;">
+    <MudAppBar Dense="true" Fixed="true">
         <MudIconButton Icon="@Icons.Material.Filled.Menu"
                        Color="Color.Inherit"
                        OnClick="@((e) => DrawerToggle())" />
+        @PageTitle
     </MudAppBar>
     <MudDrawer @bind-Open="@_drawerOpen" Style="padding-top:4dvh;">
         <NavMenu />
     </MudDrawer>
-    @* <MudMainContent Style="padding-top:0; position:relative;"> *@
     <MudMainContent>
-@*         <MudIconButton
-            Style="position:absolute; top:0; left:0; z-index:100; margin-top:5dvh;"
-            Icon="@Icons.Material.Filled.Menu"
-            Color="Color.Inherit"
-            OnClick="@((e) => DrawerToggle())" /> *@
         <MudContainer MaxWidth="MaxWidth.Medium">
-            @Body
+            <CascadingValue Value="this">
+                @Body
+            </CascadingValue>
         </MudContainer>
     </MudMainContent>
 </MudLayout>
 
-@code {
-    bool _drawerOpen = true;
 
-    void DrawerToggle()
-    {
-        _drawerOpen = !_drawerOpen;
-    }
-}
 

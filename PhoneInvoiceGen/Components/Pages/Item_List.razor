@@ -1,0 +1,9 @@
+﻿@page "/items"
+@inject NavigationManager NavManager
+
+<MudStack Class="Main_Stack">
+    <MudButton FullWidth="true" Variant="Variant.Filled" Color="Color.Tertiary" Href="/item/-1">Add New</MudButton>
+    <ListSelector T="Item" List="Item.List" Header="Items" Clicked="ItemClicked" />
+</MudStack>
+
+

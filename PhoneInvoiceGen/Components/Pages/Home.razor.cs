@@ -1,11 +1,20 @@
+using Microsoft.AspNetCore.Components;
 using MudBlazor;
 using PhoneInvoiceGen.Backend;
 using PhoneInvoiceGen.Backend.Saving;
+using PhoneInvoiceGen.Components.Layout;
 
 namespace PhoneInvoiceGen.Components.Pages;
 
 public partial class Home
 {
+    [CascadingParameter]
+    public MainLayout Layout { get; set; }
+    protected override void OnInitialized()
+    {
+        Layout.PageTitle = "Create Invoice";
+    }
+
     private MudForm _form;
     private bool _success;
 

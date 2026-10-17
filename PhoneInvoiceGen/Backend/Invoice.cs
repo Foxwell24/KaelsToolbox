@@ -13,7 +13,7 @@ public class Invoice : DBSavedItem, IListDisplayable
     {
         if (Profile.Curent is null) return null;
 
-        list.Insert(0, new(InvoiceNumber, Profile.Curent, Client, Terms, Bills));
+        list.Insert(0, new(InvoiceNumber, Profile.Curent, Client, Terms, Bills) { CreatedBy = Profile.Curent.Name });
         LocalStorage.Instance.database.Insert(list[0]);
         return list[0];
     }

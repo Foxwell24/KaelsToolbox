@@ -24,4 +24,10 @@ public partial class ListSelector_Popup<T> where T : IListDisplayable
         Clicked.InvokeAsync(Item);
         OpenChanged.InvokeAsync(Open);
     }
+
+    private void CancelClicked()
+    {
+        Open = false;
+        OpenChanged.InvokeAsync(Open);
+    }
 }

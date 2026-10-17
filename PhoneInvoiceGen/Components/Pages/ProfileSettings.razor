@@ -36,27 +36,3 @@
     </MudStack>
 </MudForm>
 
-@code{
-    Profile profile = Profile.Curent.Clone();
-    MudForm form;
-    bool success = false;
-    bool _readonly = true;
-
-    void SaveClicked()
-    {
-        _readonly = true;
-        Profile.SetCurent(profile);
-    }
-
-    void CancelClicked()
-    {
-        _readonly = true;
-        profile = Profile.Curent.Clone();
-        InvokeAsync(StateHasChanged);
-    }
-
-    void EditClicked()
-    {
-        _readonly = false;
-    }
-}
