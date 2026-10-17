@@ -12,7 +12,14 @@ internal class LocalStorage
     // https://github.com/praeclarum/sqlite-net
     public SQLiteConnection database;
 
-    public bool Ping() => Instance is not null;
+    public LocalStorage()
+    {
+        database = new SQLiteConnection(Path.Combine(FileSystem.Current.AppDataDirectory, "SaveData.db"));
+
+        GetData();
+    }
+
+    public static bool Ping() => Instance is not null;
 
     public static string InvoicePath(Invoice invoice)
     {
@@ -25,21 +32,23 @@ internal class LocalStorage
         OpenFileRequest file = new(InvoiceFileName(invoice), new ReadOnlyFile(InvoicePath(invoice)));
         await Launcher.OpenAsync(file);
     }
-
-    public LocalStorage()
+    
+    private async void GetData(bool getDeleted = false)
     {
-        database = new SQLiteConnection(Path.Combine(FileSystem.Current.AppDataDirectory, "SaveData.db"));
+        await Task.Delay(1); // Allows time for database to open
 
-        GetData();
-    }
+        // Additional arguments used in all the commands, put \n at start of each
+        string AditionalArgs = string.Empty;
+        if (!getDeleted) AditionalArgs += $"\nWHERE {nameof(DBSavedItem.Deleted)} IS NULL";
 
-    private async void GetData()
-    {
-        await Task.Delay(1);
 
         // Get Profile
         database.CreateTable<Profile>();
-        List<Profile> profiles = database.Query<Profile>($"SELECT * FROM {nameof(Profile)} WHERE {nameof(Profile.Deleted)} IS NULL\nORDER BY {nameof(Profile.Modified)}\nLIMIT 1");
+        List<Profile> profiles = database.Query<Profile>(
+            $"SELECT * FROM {nameof(Profile)}\n" +
+            $"WHERE {nameof(DBSavedItem.Deleted)} IS NULL\n" +
+            $"ORDER BY {nameof(DBSavedItem.Modified)}\n" +
+            $"LIMIT 1");
         if (profiles.Count != 0) Profile.SetCurent(profiles[0], false);
         else
         {
@@ -48,21 +57,20 @@ internal class LocalStorage
             Profile.SetCurent(defaultProfile, false);
         }
 
-        // Get Items
+        // Create tables, does nothing if already exists
         database.CreateTable<Item>();
-        List<Item> items = database.Query<Item>($"SELECT * FROM {nameof(Item)}");
-        if (items.Count != 0) Item.ReplaceList([.. items.Where(obj=>obj.Deleted is null)]);
-
-        // Get Clients
         database.CreateTable<Client>();
-        List<Client> clients = database.Query<Client>($"SELECT * FROM {nameof(Client)}");
-        if (clients.Count != 0) Client.Replace([.. clients.Where(obj => obj.Deleted is null)]);
-
-
-        // Get Invoices
         database.CreateTable<Invoice>();
-        List<Invoice> invoices = database.Query<Invoice>($"SELECT * FROM {nameof(Invoice)}");
-        if (invoices.Count != 0) Invoice.Replace([.. invoices.Where(obj => obj.Deleted is null)]);
+
+        // get all non-deleted objects
+        List<Item> items = database.Query<Item>($"SELECT * FROM {nameof(Item)} {AditionalArgs}");
+        List<Client> clients = database.Query<Client>($"SELECT * FROM {nameof(Client)} {AditionalArgs}");
+        List<Invoice> invoices = database.Query<Invoice>($"SELECT * FROM {nameof(Invoice)} {AditionalArgs}");
+
+        // populate save data into the app
+        if (items.Count != 0) Item.ReplaceList(items);
+        if (clients.Count != 0) Client.Replace(clients);
+        if (invoices.Count != 0) Invoice.Replace(invoices);
     }
 
     public static void Delete<T>(T item, List<T> list) where T : DBSavedItem
@@ -71,7 +79,6 @@ internal class LocalStorage
         Update(item, list);
         list.Remove(item);
     }
-
     public static bool Update<T>(T item, List<T> list) where T : DBSavedItem
     {
         // find item in the existing list, return if none fcund

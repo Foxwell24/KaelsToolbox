@@ -24,7 +24,7 @@ namespace PhoneInvoiceGen
     		builder.Logging.AddDebug();
 #endif
 
-            LocalStorage.Instance.Ping();
+            LocalStorage.Ping();
             return builder.Build();
         }
     }

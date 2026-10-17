@@ -1,0 +1,56 @@
+﻿<MudStack Class="Main_Stack">
+    <MudPaper Style="padding:0.5rem;">
+        <MudForm @ref="form" >
+            <MudTextField T="string" Required="true" Label="Name" @bind-Value="item.Name" />
+            <MudNumericField T="decimal" Required="true" Label="Rate" @bind-Value="item.Rate" />
+
+            <MudButtonGroup FullWidth="true" OverrideStyles="false">
+                <MudButton Color="Color.Tertiary" Variant="Variant.Filled" OnClick="ClickCreate">@ButtonText_Create</MudButton>
+                @if (Id != -1)
+                {
+                    <MudButton Color="Color.Secondary" Variant="Variant.Filled" OnClick="ClickDelete">@ButtonText_Delete</MudButton>
+                }
+            </MudButtonGroup>
+        </MudForm>
+    </MudPaper>
+</MudStack>
+
+@code
+{
+    [Parameter, EditorRequired] public Backend.Item? _Item { get; set; }
+    private Backend.Item item = new();
+    [Parameter] public EventCallback<Backend.Item?> Done { get; set; }
+
+    MudForm form;
+
+    string ButtonText_Create = string.Empty;
+    string ButtonText_Delete = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        item = _Item ?? new();
+
+        ButtonText_Create = _Item is null ? "Create" : "Save";
+        ButtonText_Delete = _Item is null ? "Cancel" : "Delete";
+    }
+
+    async void ClickCreate()
+    {
+        await form.ValidateAsync();
+        if (!form.IsValid) return;
+
+        await Done.InvokeAsync(item);
+    }
+
+    async void ClickDelete()
+    {
+        if (_Item is not null) _Item.Delete();
+
+        await Done.InvokeAsync(null);
+    }
+
+
+    // IDK if this component will work...
+    // how to reset this componenet and allow for another passed in item?
+    // does this need to be a page?
+}
