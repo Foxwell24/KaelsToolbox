@@ -8,13 +8,13 @@ public class Client : DBSavedItem, IListDisplayable
     private static List<Client> list = [];
     public static List<Client> List => [.. list];
 
-    public static bool Add(string Name, string Company, string Email)
+    public static bool Add(Personal_Info personal_Info, string Company)
     {
-        if (list.Find(x => x.Name == Name) is not null) return false;
+        //if (list.Find(x => x.Personal_Info.Name == personal_Info.Name) is not null) return false;
 
-        Client item = new() { Name = Name, Company = Company, Email = Email, CreatedBy = Profile.Curent.Name };
-        list.Add(item);
-        LocalStorage.Instance.database.Insert(item);
+        //Client item = new() { Personal_Info = personal_Info, Company = Company, CreatedBy = Profile.Curent.Name };
+        //list.Add(item);
+        //LocalStorage.Instance.database.Insert(item);
         return true;
     }
 
@@ -27,12 +27,14 @@ public class Client : DBSavedItem, IListDisplayable
     public string Company { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
 
+    //public required Personal_Info Personal_Info { get; set; }
+
     public IListDisplayable.Cell[] Column => [
-        new(){ DisplayText = "Name", Sortable = true, InitialDirection = MudBlazor.SortDirection.Ascending },
+        new(){ DisplayText = "FullName", Sortable = true, InitialDirection = MudBlazor.SortDirection.Ascending },
         new(){ DisplayText = "Company", Sortable = true },
-        new(){ DisplayText = "Email", Sortable = true }];
+        new(){ DisplayText = "Contact", Sortable = false }];
     public IListDisplayable.Cell[] Row => [
-        new(){ DisplayText = Name },
+        new(){ DisplayText = "Personal_Info.Name.GetFullName()"},
         new(){ DisplayText = Company },
-        new(){ DisplayText = Email }];
+        new(){ DisplayText = "Personal_Info.Contact.GetContactFormatted()" }];
 }

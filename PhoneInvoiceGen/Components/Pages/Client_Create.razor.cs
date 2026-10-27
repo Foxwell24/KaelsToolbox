@@ -52,14 +52,18 @@ public partial class Client_Create
 
     async void ClickCreate()
     {
-        if (saved is null) Client.Add(_clientName, _clientCompany, _clientEmail);
-        else
-        {
-            saved.Name = _clientName;
-            saved.Company = _clientCompany;
-            saved.Email = _clientEmail;
-            saved.Update();
-        }
+        
+        //if (saved is null)
+        //{
+        //    Client.Add(personal_Info, _clientCompany);
+        //}
+        //else
+        //{
+        //    saved.Name = _clientName;
+        //    saved.Company = _clientCompany;
+        //    saved.Email = _clientEmail;
+        //    saved.Update();
+        //}
 
         navigationManager.NavigateTo("/clients");
     }

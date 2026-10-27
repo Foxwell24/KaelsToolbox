@@ -1,0 +1,39 @@
+﻿
+<MudButton Variant="Variant" Color="Color" StartIcon="StartIcon" EndIcon="EndIcon" data-bs-toggle="modal" data-bs-target="#EditPopover">
+    @ButtonText
+</MudButton>
+
+<MudPaper>
+
+    <div class="modal-fade" id="EditPopover">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@Header</h5>
+                    <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Close" data-bs-dismiss="modal" />
+                </div>
+
+                <div class="modal-body">
+                    Test Body Content1
+                    2
+                    3
+                    4
+                    5
+                    6
+                    7
+                    8
+                    9
+                    09
+                </div>
+
+                <div class="modal-footer">
+                    <MudButtonGroup FullWidth="true" OverrideStyles="false">
+                        <MudButton Variant="Variant.Filled" Color="Color.Secondary" data-bs-dismiss="modal">Close</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary">Save</MudButton>
+                    </MudButtonGroup>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</MudPaper>

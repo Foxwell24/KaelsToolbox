@@ -1,0 +1,29 @@
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
+using Color = MudBlazor.Color;
+
+namespace PhoneInvoiceGen.Components.Pages.Fragments.Templates;
+
+public partial class FullName
+{
+    [Parameter, EditorRequired] public string ButtonText { get; set; }
+    [Parameter, EditorRequired] public string Header { get; set; }
+
+    [Parameter] public Variant Variant { get; set; }
+    [Parameter] public Color Color { get; set; }
+    [Parameter] public string? StartIcon { get; set; } = null;
+    [Parameter] public string? EndIcon { get; set; } = null;
+
+
+
+    private void TriggerClick()
+    {
+
+    }
+
+    private void SaveClick()
+    {
+
+    }
+
+}
