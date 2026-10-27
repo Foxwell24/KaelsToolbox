@@ -6,6 +6,8 @@ namespace PhoneInvoiceGen.Components.Pages.Fragments.Templates;
 
 public partial class FullName
 {
+    private bool open = false;
+
     [Parameter, EditorRequired] public string ButtonText { get; set; }
     [Parameter, EditorRequired] public string Header { get; set; }
 
@@ -18,12 +20,17 @@ public partial class FullName
 
     private void TriggerClick()
     {
-
+        open = true;
+        StateHasChanged();
     }
 
     private void SaveClick()
     {
-
+        open = false;
     }
 
+    private void CloseClick()
+    {
+        open = false;
+    }
 }

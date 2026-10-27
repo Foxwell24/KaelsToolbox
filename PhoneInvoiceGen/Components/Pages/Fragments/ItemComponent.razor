@@ -6,7 +6,7 @@
 
             <MudButtonGroup FullWidth="true" OverrideStyles="false">
                 <MudButton Color="Color.Tertiary" Variant="Variant.Filled" OnClick="ClickCreate">@ButtonText_Create</MudButton>
-                @if (Id != -1)
+                @if (_Item is not null)
                 {
                     <MudButton Color="Color.Secondary" Variant="Variant.Filled" OnClick="ClickDelete">@ButtonText_Delete</MudButton>
                 }
@@ -17,9 +17,9 @@
 
 @code
 {
-    [Parameter, EditorRequired] public Backend.Item? _Item { get; set; }
-    private Backend.Item item = new();
-    [Parameter] public EventCallback<Backend.Item?> Done { get; set; }
+    [Parameter, EditorRequired] public Item? _Item { get; set; }
+    private Item item = new();
+    [Parameter] public EventCallback<Item?> Done { get; set; }
 
     MudForm form;
 
