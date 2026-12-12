@@ -16,7 +16,8 @@ public partial class FullName
     [Parameter] public string? StartIcon { get; set; } = null;
     [Parameter] public string? EndIcon { get; set; } = null;
 
-
+    [Parameter]
+    public RenderFragment<Client_List>? ChildContent { get; set; }
 
     private void TriggerClick()
     {

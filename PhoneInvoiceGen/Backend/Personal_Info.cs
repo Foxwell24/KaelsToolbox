@@ -79,3 +79,8 @@ public record PaymentDetails
     public required string ABN, AccName, BSB, ACC;
     public required bool HasGST;
 }
+
+public interface IReturnT
+{
+    T? TryGet<T>();
+}

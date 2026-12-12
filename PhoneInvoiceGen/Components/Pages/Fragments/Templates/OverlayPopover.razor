@@ -1,0 +1,51 @@
+﻿
+<MudPopover Open="open" AnchorOrigin="Origin.TopCenter" TransformOrigin="Origin.BottomCenter">
+    <MudPaper class="popup_stack">
+        <MudStack>
+
+            <MudStack Row="true" StretchItems="StretchItems.Start" AlignItems="AlignItems.Center">
+                <h5 style="margin:0;">@Header</h5>
+                <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Close" OnClick="CloseClick" />
+            </MudStack>
+
+            <MudDivider FlexItem="true" DividerType="DividerType.FullWidth" />
+
+            @* Put content here *@
+
+            <MudDivider FlexItem="true" DividerType="DividerType.FullWidth" />
+
+            <MudButtonGroup FullWidth="true" OverrideStyles="false">
+                <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="CloseClick">Close</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveClick">Save</MudButton>
+            </MudButtonGroup>
+
+        </MudStack>
+    </MudPaper>
+</MudPopover>
+
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="TriggerClick">
+    @Header
+</MudButton>
+<MudOverlay @bind-Visible="open" AutoClose="true" OnClosed="CloseClick" />
+
+@code{
+    private bool open = false;
+    private string Header = "Full Name";
+
+    private void TriggerClick()
+    {
+        open = true;
+        StateHasChanged();
+    }
+
+    private void SaveClick()
+    {
+        open = false;
+    }
+
+    private void CloseClick()
+    {
+        open = false;
+    }
+}
