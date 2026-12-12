@@ -1,0 +1,27 @@
+﻿@page "/invoice_new"
+@using Append.Blazor.Printing
+@inject IPrintingService PrintingService
+
+<MudButton
+    Variant="Variant.Filled"
+    Color="Color.Primary"
+    OnClick="@(() => PrintingService.Print("A4_Page", PrintType.Html))">
+    PRINT
+</MudButton>
+
+<div id="A4_Page" class="Paper">
+    
+</div>
+
+<style>
+    .Paper {
+        width: @Width;
+        height: @Height;
+        padding: @($"{Margin}mm");
+        
+        outline: 1px dashed black;
+        outline-offset: @($"{-Margin}mm");
+
+        background-color: white;
+    }
+</style>

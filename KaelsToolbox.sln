@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test", "Test\Test.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoneInvoiceGen", "PhoneInvoiceGen\PhoneInvoiceGen.csproj", "{4105CA21-3331-44DE-BFE5-6A6E74050921}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceVisualGen", "InvoiceVisualGen\InvoiceVisualGen.csproj", "{EBD83BBB-45DB-46C6-B09C-4B49365CDBB1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,6 +44,10 @@ Global
 		{4105CA21-3331-44DE-BFE5-6A6E74050921}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{4105CA21-3331-44DE-BFE5-6A6E74050921}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4105CA21-3331-44DE-BFE5-6A6E74050921}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBD83BBB-45DB-46C6-B09C-4B49365CDBB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBD83BBB-45DB-46C6-B09C-4B49365CDBB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBD83BBB-45DB-46C6-B09C-4B49365CDBB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBD83BBB-45DB-46C6-B09C-4B49365CDBB1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
