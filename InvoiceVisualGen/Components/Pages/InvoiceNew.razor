@@ -1,6 +1,7 @@
 ﻿@page "/invoice_new"
 @using Append.Blazor.Printing
 @inject IPrintingService PrintingService
+@inject IJSRuntime JS
 
 <MudButton
     Variant="Variant.Filled"
@@ -11,6 +12,10 @@
 
 <div id="A4_Page" class="Paper">
     
+    <div class="draggable">
+
+    </div>
+
 </div>
 
 <style>
@@ -24,4 +29,56 @@
 
         background-color: white;
     }
+
+    .draggable {
+        width: 42mm;
+        height: 29.7mm;
+    }
+
+    .draggable {
+        background-color: #29e;
+        color: white;
+        touch-action: none;
+        user-select: none;
+    }
 </style>
+
+<script>
+    function dragAndDrop(className) {
+        const position = { x: 0, y: 0 }
+
+        interact(className).draggable({
+            listeners: {
+                start(event) {
+                    console.log(event.type, event.target)
+                },
+                move(event) {
+                    position.x += event.dx
+                    position.y += event.dy
+
+                    event.target.style.transform =
+                        `translate(${position.x}px, ${position.y}px)`
+                },
+            }, modifiers:
+            [                
+                interact.modifiers.snap({ targets: [gridTarget] }),
+
+                //interact.modifiers.restrictRect({
+                //    restriction: '#A4_Page',
+                //    endOnly: true
+                //}),
+            ]
+        })
+    };
+    
+    
+    var gridTarget = interact.snappers.grid({
+      // can be a pair of x and y, left and top,
+      // right and bottom, or width, and height
+      x: 10.5,
+      y: 14.85,
+      
+      // optional
+      range: 10,
+    })
+</script>
