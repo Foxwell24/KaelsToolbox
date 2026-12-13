@@ -1,0 +1,41 @@
+﻿
+
+<MudGrid Spacing="1" Justify="Justify.Center">
+    <MudItem>
+
+        <MudPaper>
+            <MudGrid Spacing="1">
+
+                <MudItem>
+                    <div class="Hover">
+                        +
+                    </div>
+                </MudItem>
+
+                <MudItem style="outline: 1px dashed white; justify-content:center">
+                    <CustomizableGridItem />
+                </MudItem>
+
+                <MudItem>
+                    <div class="Hover">
+                        +
+                    </div>
+                </MudItem>
+
+            </MudGrid>
+        </MudPaper>
+
+    </MudItem>
+</MudGrid>
+
+<style>
+
+    .Hover {
+        padding:10px;
+        color:transparent;
+    }
+    .Hover:hover {
+        cursor:pointer;
+        color:white;
+    }
+</style>
